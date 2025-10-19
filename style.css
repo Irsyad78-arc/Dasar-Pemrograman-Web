@@ -1,0 +1,171 @@
+/* ==== Global Style ==== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background-color: #1B1B1D;       /* Hitam keabu-abuan elegan */
+    color: #E5E5E5;                  /* Abu terang agar tidak terlalu kontras */
+    line-height: 1.6;
+}
+
+/* ==== Header ==== */
+header {
+    background-color: #111113;
+    padding: 20px;
+    border-bottom: 2px solid #FFD54A;   /* Aksen emas */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    color: #FFD54A;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+}
+
+nav a {
+    color: #E5E5E5;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #FFD54A;
+    text-shadow: 0 0 8px #FFD54A;
+}
+
+/* ==== Main Content Layout ==== */
+#beranda {
+    display: flex;
+    gap: 30px;
+    padding: 40px;
+}
+
+article, aside {
+    background-color: #222225;
+    padding: 20px;
+    border-radius: 8px;
+    flex: 1;
+    box-shadow: 0 0 10px rgba(0,0,0,0.4);
+}
+
+h2, h3, h4 {
+    color: #FFD54A;
+    margin-bottom: 10px;
+}
+
+/* ==== Section General ==== */
+section {
+    padding: 40px;
+    border-bottom: 1px solid #2C2C2E;
+}
+
+/* ==== Footer ==== */
+footer {
+    background-color: #111113;
+    text-align: center;
+    padding: 20px;
+    border-top: 2px solid #FFD54A;
+}
+
+footer nav ul {
+    margin-top: 10px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+footer a {
+    color: #E5E5E5;
+    text-decoration: none;
+}
+
+footer a:hover {
+    color: #FFD54A;
+}
+
+/* ==== Responsiveness ==== */
+@media (max-width: 768px) {
+    #beranda {
+        flex-direction: column;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+/* ==== Sticky Navbar ==== */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+/* ==== CTA Button ==== */
+.cta-btn {
+    display: inline-block;
+    background-color: #FFD54A;
+    color: #111113;
+    padding: 12px 25px;
+    border-radius: 5px;
+    margin-top: 15px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.cta-btn:hover {
+    box-shadow: 0 0 12px #FFD54A;
+    transform: scale(1.03);
+}
+
+/* ==== Perkecil Gambar Aside ==== */
+aside img {
+    width: 100%;
+    max-width: 240px;
+    border-radius: 6px;
+    display: block;
+    margin: auto;
+}
+
+/* ==== Preloader Glow Emas ==== */
+#preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #111113;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 200;
+}
+
+.loader {
+    width: 60px;
+    height: 60px;
+    border: 6px solid #2C2C2E;
+    border-top: 6px solid #FFD54A;
+    border-radius: 50%;
+    animation: spin 1s linear infinite, glow 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes glow {
+    from { box-shadow: 0 0 10px #FFD54A; }
+    to { box-shadow: 0 0 25px #FFD54A; }
+}
